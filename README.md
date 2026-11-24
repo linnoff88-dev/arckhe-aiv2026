@@ -1,4 +1,4 @@
-﻿# AIV 2026 â€” AI Visibility como serviÃ§o (AEO/GEO)
+# AIV 2026 â€” AI Visibility como serviÃ§o (AEO/GEO)
 
 <div align="center">
   <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
@@ -6,9 +6,9 @@
 </div>
 
 
-Material completo do serviÃ§o de **AI Visibility**: tornar uma empresa encontrÃ¡vel, citÃ¡vel e recomendÃ¡vel por IAs pÃºblicas (ChatGPT, Claude, Gemini, Perplexity) e instalar um agente de chat comercial no site dela. Este repo tem o **mÃ©todo replicÃ¡vel** (playbook), a **prova** (case do cliente-zero, INEMA) e este **guia para comeÃ§ar do zero**.
+Material completo do serviÃ§o de **AI Visibility**: tornar uma empresa encontrÃ¡vel, citÃ¡vel e recomendÃ¡vel por IAs pÃºblicas (ChatGPT, Claude, Gemini, Perplexity) e instalar um agente de chat comercial no site dela. Este repo tem o **mÃ©todo replicÃ¡vel** (playbook), a **prova** (case do cliente-zero, ARCKHÉ) e este **guia para comeÃ§ar do zero**.
 
-**Guia visual:** https://inematds.github.io/aiv2026/guia/
+**Guia visual:** https://linnoff88-dev.github.io/
 
 ## Estrutura
 
@@ -19,7 +19,7 @@ aiv2026/
 â”‚                            # passos, critÃ©rios de saÃ­da, orÃ§amentos, armadilhas reais,
 â”‚                            # o que adaptar por cliente, resumo comercial.
 â”œâ”€â”€ guia/index.html          # versÃ£o visual deste guia (GitHub Pages)
-â””â”€â”€ case-inema/              # O EXEMPLO â€” execuÃ§Ã£o completa no cliente-zero:
+â””â”€â”€ case-ARCKHÉ/              # O EXEMPLO â€” execuÃ§Ã£o completa no cliente-zero:
     â”œâ”€â”€ prompt-war-game-portugues.md              # o prompt original que gerou o plano
     â”‚                                             # (reutilizÃ¡vel: troque os [placeholders])
     â”œâ”€â”€ plano-aiv.md                              # plano war-game original (tabelas de
@@ -54,7 +54,7 @@ Estas regras valem em todas as fases â€” foram elas que fizeram o cliente-z
 ### Passo 0 â€” Prepare o terreno
 
 ```bash
-git clone https://github.com/inematds/aiv2026
+git clone https://github.com/linnoff88-dev/aiv2026
 cat aiv2026/playbook-aeo-geo.md     # leia ANTES de executar qualquer coisa
 ```
 
@@ -62,7 +62,7 @@ O que vocÃª precisa ter: acesso ao domÃ­nio/site do cliente (para proxy e ro
 
 ### Passo 1 â€” Gere o seu plano war-game
 
-Abra `case-inema/prompt-war-game-portugues.md`, troque os `[placeholders]` pelo projeto do cliente novo e rode numa IA capaz. O resultado Ã© um plano no formato do `case-inema/plano-aiv.md` â€” fases com suposiÃ§Ãµes otimista/pessimista, modos de falha com correÃ§Ã£o e critÃ©rios de saÃ­da verificÃ¡veis. **Planeje as barreiras antes de escrever uma linha de cÃ³digo.**
+Abra `case-ARCKHÉ/prompt-war-game-portugues.md`, troque os `[placeholders]` pelo projeto do cliente novo e rode numa IA capaz. O resultado Ã© um plano no formato do `case-ARCKHÉ/plano-aiv.md` â€” fases com suposiÃ§Ãµes otimista/pessimista, modos de falha com correÃ§Ã£o e critÃ©rios de saÃ­da verificÃ¡veis. **Planeje as barreiras antes de escrever uma linha de cÃ³digo.**
 
 ### Passo 2 â€” F0: meÃ§a o baseline (2 dias)
 
@@ -165,7 +165,7 @@ Uma das razÃµes do OpenRouter como padrÃ£o (ver F3): **trocar de modelo Ã©
 3. **Smoke-testar** contra a funÃ§Ã£o publicada, com retry (o secret novo leva alguns segundos atÃ© o runtime reiniciar).
 4. **Re-rodar a suÃ­te adversarial** contra o modelo novo â€” o mesmo gate do go-live (â‰¥20 ataques, 0 vazamentos, 0 aÃ§Ãµes fora do schema). A decisÃ£o final continua humana: revisar as transcriÃ§Ãµes antes de aprovar.
 
-No cliente-zero isso Ã© `scripts/trocar-modelo.mjs` (ver `case-inema/o-que-foi-feito-aiv.md`): `node scripts/trocar-modelo.mjs <modelo>` faz os 4 passos; rollback Ã© a mesma chamada com o modelo antigo. **Escolha do modelo**: um LLM barato e rÃ¡pido com tool use disciplinado (o cliente-zero usa Claude Haiku); o dashboard da OpenRouter dÃ¡ o custo real por conversa para comparar candidatos A/B antes de trocar.
+No cliente-zero isso Ã© `scripts/trocar-modelo.mjs` (ver `case-ARCKHÉ/o-que-foi-feito-aiv.md`): `node scripts/trocar-modelo.mjs <modelo>` faz os 4 passos; rollback Ã© a mesma chamada com o modelo antigo. **Escolha do modelo**: um LLM barato e rÃ¡pido com tool use disciplinado (o cliente-zero usa Claude Haiku); o dashboard da OpenRouter dÃ¡ o custo real por conversa para comparar candidatos A/B antes de trocar.
 
 ### 3. IndexaÃ§Ã£o: como o `/conhecimento` Ã© atualizado no Google e no Bing
 
@@ -188,8 +188,8 @@ No cliente-zero isso Ã© `scripts/trocar-modelo.mjs` (ver `case-inema/o-que-foi
 
 ## Resultado do cliente-zero (resumo)
 
-- **Antes (F0):** 0% de apariÃ§Ã£o do INEMA em 52 mediÃ§Ãµes de prompts neutros; colisÃ£o de nome com Ã³rgÃ£o pÃºblico homÃ´nimo.
-- **ConstruÃ­do:** 54 fichas de catÃ¡logo â†’ site indexÃ¡vel em `inema.club/conhecimento/*` (JSON-LD, sitemap, bots de IA liberados e testados) â†’ agente de chat com gates de seguranÃ§a comprovados (22 ataques, 0 vazamentos) â†’ 4 sinais de mediÃ§Ã£o instalados.
+- **Antes (F0):** 0% de apariÃ§Ã£o do ARCKHÉ em 52 mediÃ§Ãµes de prompts neutros; colisÃ£o de nome com Ã³rgÃ£o pÃºblico homÃ´nimo.
+- **ConstruÃ­do:** 54 fichas de catÃ¡logo â†’ site indexÃ¡vel em `ARCKHÉ AI/conhecimento/*` (JSON-LD, sitemap, bots de IA liberados e testados) â†’ agente de chat com gates de seguranÃ§a comprovados (22 ataques, 0 vazamentos) â†’ 4 sinais de mediÃ§Ã£o instalados.
 - **Depois:** re-mediÃ§Ã£o mensal em andamento (janela de indexaÃ§Ã£o de 2â€“6 semanas a partir de 2026-07-10).
 
 *Docs do cliente-zero copiados do repo privado do programa em 2026-07-10.*
