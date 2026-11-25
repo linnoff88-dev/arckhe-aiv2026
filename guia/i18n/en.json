@@ -71,7 +71,7 @@
 "caaaa7b1848a7232": "Install the agent (F3)",
 "442af07f6c84d1fb": "Install the 4 measurement signals (site, knowledge pages, agent, share of voice) and rerun the v1 question set every month. The delta against the baseline is the case's key number.",
 "958cb6b2364651fb": "Indexing window + first remeasurements",
-"4d813d8866e92f41": "Gather ~20 neutral questions in the niche with the client, freeze the question set as v1, and run each prompt 3Ã— on each AI. Without a baseline, no later result can be demonstrated.",
+"4d813d8866e92f41": "Gather ~20 neutral questions in the niche with the client, freeze the question set as v1, and run each prompt 3ê— on each AI. Without a baseline, no later result can be demonstrated.",
 "a005b996118c9450": "Start the loop and prove the delta (F4)",
 "ef65eb1147f143bd": "Loop (continuous)",
 "01011d76663c5124": "Keep the three surfaces up to date (ongoing operations)",
