@@ -1,4 +1,4 @@
-[![arckhe-aiv2026 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-aiv2026/)
+[![arckhe-aiv2026 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-aiv2026/guia/)
 
 # AIV 2026 — AI Visibility como serviço (AEO/GEO)
 
