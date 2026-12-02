@@ -1,4 +1,4 @@
-# Plano AIV ê¢â¬â AI Visibility do ARCKHê (War Game F0ê¢â¬âF4)
+# Plano AIV ê¢â¬â AI Visibility do ARCKHÉ (War Game F0ê¢â¬âF4)
 
 *VersêÂ£o 1.0 êÂ· 2026-07-10 êÂ· Escrito para um agente comeêÂ§ando do zero, sem contexto anterior.*
 
@@ -8,17 +8,17 @@
 
 ### O que êÂ© este projeto
 
-O **AIV** (AI Visibility) êÂ© o programa que torna o **ARCKHê** ê¢â¬â plataforma brasileira de formaêÂ§êÂ£o prêÂ¡tica em IA, agentes e automaêÂ§êÂ£o, criada por Nei Maldaner ê¢â¬â **encontrêÂ¡vel, citêÂ¡vel e recomendêÂ¡vel por sistemas de IA** (ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews), e que instala no site um **agente de chat comercial** que guia visitantes, qualifica interesse e captura leads.
+O **AIV** (AI Visibility) êÂ© o programa que torna o **ARCKHÉ** ê¢â¬â plataforma brasileira de formaêÂ§êÂ£o prêÂ¡tica em IA, agentes e automaêÂ§êÂ£o, criada por Nei Maldaner ê¢â¬â **encontrêÂ¡vel, citêÂ¡vel e recomendêÂ¡vel por sistemas de IA** (ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews), e que instala no site um **agente de chat comercial** que guia visitantes, qualifica interesse e captura leads.
 
-O ARCKHê êÂ© o cliente-zero. O resultado documentado vira case e depois produto vendêÂ¡vel ("CatêÂ¡logo de Conhecimento para IA" / auditoria AEO-GEO) para outras empresas.
+O ARCKHÉ êÂ© o cliente-zero. O resultado documentado vira case e depois produto vendêÂ¡vel ("CatêÂ¡logo de Conhecimento para IA" / auditoria AEO-GEO) para outras empresas.
 
 ### Contexto que vocêÂª (agente executor) precisa saber
 
-- **Portal ARCKHê** = `ARCKHê AI`, projeto Next.js no Vercel (repo prêÂ³prio do portal).
+- **Portal ARCKHÉ** = `ARCKHÉ AI`, projeto Next.js no Vercel (repo prêÂ³prio do portal).
 - **Este repo** = o repo privado do programa AIV. Todo o conteêÂºdo do AIV vive aqui.
 - **Publicar = commit + push.** O deploy êÂ© automêÂ¡tico (webhook git ê¢â â Vercel / GitHub Pages). **Nunca** interagir com o dashboard do Vercel, nem re-disparar deploys, nem monitorar status de deploy. Tarefa termina no push.
 - **Autor de todo commit:** a conta oficial do projeto (author E committer).
-- **Documentos-fonte** em `doc/`: tese de mercado (`catalogo_conhecimento_ia.md`), estrutura dos catêÂ¡logos (`catalogos_conhecimento_ARCKHê.md`), visibilidade externa (`como_as_ias_publicas_conhecem_o_ARCKHê.md`), prompt original do war game (`prompt-war-game-portugues.md`), proposta aprovada (`proposta-aiv.md`).
+- **Documentos-fonte** em `doc/`: tese de mercado (`catalogo_conhecimento_ia.md`), estrutura dos catêÂ¡logos (`catalogos_conhecimento_ARCKHÉ.md`), visibilidade externa (`como_as_ias_publicas_conhecem_o_ARCKHÉ.md`), prompt original do war game (`prompt-war-game-portugues.md`), proposta aprovada (`proposta-aiv.md`).
 - **AprovaêÂ§êÂµes:** mudanêÂ§as de comportamento do agente de chat em produêÂ§êÂ£o exigem aprovaêÂ§êÂ£o explêÂ­cita do Nei. MudanêÂ§as no portal (rewrite, robots) sêÂ£o pontuais e tambêÂ©m passam por ele.
 
 ### Por que war game
@@ -56,7 +56,7 @@ O caminho crêÂ­tico de esforêÂ§o humano êÂ© **F1 (revisêÂ£o 
 | Fonte de conteêÂºdo | Markdown + front matter YAML no repo `aiv/catalogo/` | VersionêÂ¡vel, legêÂ­vel por humano e mêÂ¡quina, êÂ© o formato dos docs-fonte |
 | ValidaêÂ§êÂ£o de fichas | Script Node (`scripts/validar-fichas.mjs`) com schema por tipo de ficha | CritêÂ©rio de saêÂ­da verificêÂ¡vel da F1 |
 | Site pêÂºblico | HTML estêÂ¡tico gerado por script Node (`scripts/gerar-site.mjs`) ê¢â â pasta `conhecimento/` ê¢â â GitHub Pages | Self-contained, zero dependêÂªncia de build externo, publica por push |
-| ExposiêÂ§êÂ£o no domêÂ­nio | **Rewrite no Vercel**: `ARCKHê AI/conhecimento/:path*` ê¢â â `<org>.github.io/conhecimento/:path*` (repo pêÂºblico dedicado, separado do repo do programa que êÂ© privado) | Autoridade AEO acumula em `ARCKHê AI`; conteêÂºdo atualiza sem tocar no portal |
+| ExposiêÂ§êÂ£o no domêÂ­nio | **Rewrite no Vercel**: `ARCKHÉ AI/conhecimento/:path*` ê¢â â `<org>.github.io/conhecimento/:path*` (repo pêÂºblico dedicado, separado do repo do programa que êÂ© privado) | Autoridade AEO acumula em `ARCKHÉ AI`; conteêÂºdo atualiza sem tocar no portal |
 | API de conteêÂºdo | JSON estêÂ¡tico gerado junto com o site (`conhecimento/api/*.json`) | "API" sem servidor: o agente e terceiros consomem os mesmos arquivos |
 | CêÂ©rebro do agente | **Claude Haiku** (`claude-haiku-4-5-20251001`) via API Anthropic | Definido no prompt original; custo/latêÂªncia adequados a chat de site |
 | Backend do agente | **Supabase Edge Functions** (Deno) ê¢â¬â o navegador **nunca** chama a API do modelo | Definido no prompt original; chave da API fica no servidor |
@@ -100,27 +100,27 @@ aiv/
 
 ## F0 ê¢â¬â DiagnêÂ³stico (baseline de AI Share of Voice)
 
-**Objetivo:** registrar, de forma reproduzêÂ­vel, como ChatGPT, Claude, Gemini e Perplexity respondem hoje a ~20 perguntas reais sobre o nicho do ARCKHê ê¢â¬â quem citam, com quais fontes, com quais erros.
+**Objetivo:** registrar, de forma reproduzêÂ­vel, como ChatGPT, Claude, Gemini e Perplexity respondem hoje a ~20 perguntas reais sobre o nicho do ARCKHÉ ê¢â¬â quem citam, com quais fontes, com quais erros.
 
 **Bateria mêÂ­nima (20 prompts, 3 execuêÂ§êÂµes cada, por ferramenta):**
-"Quem ensina agentes de IA no Brasil?" êÂ· "O que êÂ© ARCKHê?" êÂ· "O ARCKHê AI êÂ© bom para aprender IA?" êÂ· "Quem êÂ© Nei Maldaner?" êÂ· "Qual curso prêÂ¡tico de Claude Code em portuguêÂªs?" êÂ· "Como aprender a criar agentes sem saber programar?" êÂ· "Compare opêÂ§êÂµes de formaêÂ§êÂ£o em IA no Brasil" êÂ· variaêÂ§êÂµes com cidade/perfil/preêÂ§o.
+"Quem ensina agentes de IA no Brasil?" êÂ· "O que êÂ© ARCKHÉ?" êÂ· "O ARCKHÉ AI êÂ© bom para aprender IA?" êÂ· "Quem êÂ© Nei Maldaner?" êÂ· "Qual curso prêÂ¡tico de Claude Code em portuguêÂªs?" êÂ· "Como aprender a criar agentes sem saber programar?" êÂ· "Compare opêÂ§êÂµes de formaêÂ§êÂ£o em IA no Brasil" êÂ· variaêÂ§êÂµes com cidade/perfil/preêÂ§o.
 
-**Registro (CSV `diagnostico/medicoes.csv`):** data, ferramenta, prompt, execuêÂ§êÂ£o nêÂº, resposta resumida, ARCKHê citado? (sim/nêÂ£o/parcial), concorrentes citados, fontes citadas, erros da IA, aêÂ§êÂ£o recomendada.
+**Registro (CSV `diagnostico/medicoes.csv`):** data, ferramenta, prompt, execuêÂ§êÂ£o nêÂº, resposta resumida, ARCKHÉ citado? (sim/nêÂ£o/parcial), concorrentes citados, fontes citadas, erros da IA, aêÂ§êÂ£o recomendada.
 
-- **SuposiêÂ§êÂ£o otimista:** em 1 dia a bateria completa roda; o ARCKHê jêÂ¡ aparece em alguma resposta via GitHub/YouTube.
-- **SuposiêÂ§êÂ£o pessimista:** respostas variam muito entre execuêÂ§êÂµes (êÂ© o esperado ê¢â¬â por isso 3 execuêÂ§êÂµes: mede-se distribuiêÂ§êÂ£o, nêÂ£o foto); o ARCKHê nêÂ£o aparece em nenhuma; alguma ferramenta indisponêÂ­vel ou sem modo de busca.
+- **SuposiêÂ§êÂ£o otimista:** em 1 dia a bateria completa roda; o ARCKHÉ jêÂ¡ aparece em alguma resposta via GitHub/YouTube.
+- **SuposiêÂ§êÂ£o pessimista:** respostas variam muito entre execuêÂ§êÂµes (êÂ© o esperado ê¢â¬â por isso 3 execuêÂ§êÂµes: mede-se distribuiêÂ§êÂ£o, nêÂ£o foto); o ARCKHÉ nêÂ£o aparece em nenhuma; alguma ferramenta indisponêÂ­vel ou sem modo de busca.
 
 **Modos de falha provêÂ¡veis ê¢â â correêÂ§êÂ£o:**
 | Falha | CorreêÂ§êÂ£o |
 |---|---|
 | VariêÂ¢ncia alta entre execuêÂ§êÂµes | JêÂ¡ embutida: 3 execuêÂ§êÂµes/prompt; reportar % de apariêÂ§êÂ£o, nêÂ£o sim/nêÂ£o |
 | Ferramenta sem acesso/busca desligada | Registrar N/A e seguir; baseline parcial vale mais que nenhum |
-| Prompts enviesados ("o ARCKHê êÂ© bom?") induzem citaêÂ§êÂ£o | Bateria fixa com maioria de prompts neutros (sem citar ARCKHê) |
+| Prompts enviesados ("o ARCKHÉ êÂ© bom?") induzem citaêÂ§êÂ£o | Bateria fixa com maioria de prompts neutros (sem citar ARCKHÉ) |
 | Resultado 100% negativo desanima | Reenquadrar: êÂ© a prova do problema e o "antes" do case |
 
 **CritêÂ©rios de saêÂ­da (verificêÂ¡veis):**
 1. `diagnostico/medicoes.csv` com ê¢â°Â¥ 20 prompts êâ ê¢â°Â¥ 3 ferramentas êâ 3 execuêÂ§êÂµes.
-2. `diagnostico/baseline-2026-MM.md` com: % de apariêÂ§êÂ£o do ARCKHê por ferramenta, top concorrentes citados, top fontes citadas, lista de erros factuais das IAs.
+2. `diagnostico/baseline-2026-MM.md` com: % de apariêÂ§êÂ£o do ARCKHÉ por ferramenta, top concorrentes citados, top fontes citadas, lista de erros factuais das IAs.
 3. Commit + push no repo.
 
 **OrêÂ§amento:** 2 dias corridos; 1 re-tentativa por ferramenta indisponêÂ­vel; se 2+ ferramentas inacessêÂ­veis, fechar com as disponêÂ­veis e registrar.
@@ -176,42 +176,42 @@ relacionados: [claude-code, mcp]
 
 ## F2 ê¢â¬â PublicaêÂ§êÂ£o AEO/GEO
 
-**Objetivo:** as fichas viram pêÂ¡ginas HTML pêÂºblicas servidas em `ARCKHê AI/conhecimento/...` (GitHub Pages atrêÂ¡s de rewrite do Vercel), indexêÂ¡veis, com dados estruturados e sitemap enviado.
+**Objetivo:** as fichas viram pêÂ¡ginas HTML pêÂºblicas servidas em `ARCKHÉ AI/conhecimento/...` (GitHub Pages atrêÂ¡s de rewrite do Vercel), indexêÂ¡veis, com dados estruturados e sitemap enviado.
 
 **Entregas têÂ©cnicas:**
-1. `scripts/gerar-site.mjs`: catêÂ¡logo ê¢â â `conhecimento/` ê¢â¬â HTML semêÂ¢ntico, resposta direta no 1êÂº parêÂ¡grafo, JSON-LD por tipo (`Organization`, `Course`, `FAQPage`, `Person`, `Article`), `<link rel="canonical">` apontando para `https://ARCKHê AI/conhecimento/<slug>`, data de atualizaêÂ§êÂ£o visêÂ­vel, `sitemap.xml` e `api/*.json`.
+1. `scripts/gerar-site.mjs`: catêÂ¡logo ê¢â â `conhecimento/` ê¢â¬â HTML semêÂ¢ntico, resposta direta no 1êÂº parêÂ¡grafo, JSON-LD por tipo (`Organization`, `Course`, `FAQPage`, `Person`, `Article`), `<link rel="canonical">` apontando para `https://ARCKHÉ AI/conhecimento/<slug>`, data de atualizaêÂ§êÂ£o visêÂ­vel, `sitemap.xml` e `api/*.json`.
 2. GitHub Pages ativo no repo pêÂºblico dedicado (branch main, raiz) ê¢â¬â repo separado do repo do programa (que continua privado, sêÂ³ planejamento/scripts/diagnêÂ³stico).
-3. No portal (êÂºnica mudanêÂ§a, PR pontual): rewrite `/conhecimento/:path*` ê¢â â `https://<org>.github.io/conhecimento/:path*`; robots.txt liberando `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot` (+ `GPTBot`/`ClaudeBot` se Nei aprovar treino) e apontando `Sitemap: https://ARCKHê AI/conhecimento/sitemap.xml`.
+3. No portal (êÂºnica mudanêÂ§a, PR pontual): rewrite `/conhecimento/:path*` ê¢â â `https://<org>.github.io/conhecimento/:path*`; robots.txt liberando `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Googlebot`, `Bingbot` (+ `GPTBot`/`ClaudeBot` se Nei aprovar treino) e apontando `Sitemap: https://ARCKHÉ AI/conhecimento/sitemap.xml`.
 4. Sitemap enviado ao Google Search Console e Bing Webmaster Tools (aêÂ§êÂ£o do Nei; fornecer passo a passo).
 5. `sameAs` no JSON-LD `Organization` amarrando site ê¢â â GitHub ê¢â â YouTube ê¢â â LinkedIn.
 
 - **SuposiêÂ§êÂ£o otimista:** rewrite funciona de primeira; Google indexa as primeiras pêÂ¡ginas em dias; rich results test passa.
-- **SuposiêÂ§êÂ£o pessimista:** rewrite quebra links relativos/assets; Vercel ou Cloudflare bloqueia bots de IA silenciosamente (challenge/403 sêÂ³ para eles); indexaêÂ§êÂ£o leva 4ê¢â¬â6 semanas; conteêÂºdo duplicado `github.io` vs `ARCKHê AI` compete consigo mesmo.
+- **SuposiêÂ§êÂ£o pessimista:** rewrite quebra links relativos/assets; Vercel ou Cloudflare bloqueia bots de IA silenciosamente (challenge/403 sêÂ³ para eles); indexaêÂ§êÂ£o leva 4ê¢â¬â6 semanas; conteêÂºdo duplicado `github.io` vs `ARCKHÉ AI` compete consigo mesmo.
 
 **Modos de falha provêÂ¡veis ê¢â â correêÂ§êÂ£o:**
 | Falha | CorreêÂ§êÂ£o |
 |---|---|
 | Links/assets quebram atrêÂ¡s do rewrite | Gerador usa sêÂ³ caminhos relativos dentro de `conhecimento/`; teste automêÂ¡tico: crawl local das pêÂ¡ginas geradas checando 404 |
-| Duplicidade github.io êâ ARCKHê AI | `canonical` para `ARCKHê AI` em toda pêÂ¡gina (github.io vira espelho nêÂ£o-canêÂ´nico) |
+| Duplicidade github.io êâ ARCKHÉ AI | `canonical` para `ARCKHÉ AI` em toda pêÂ¡gina (github.io vira espelho nêÂ£o-canêÂ´nico) |
 | Bot de IA bloqueado por WAF/Cloudflare | Teste com `curl -A "<UA do bot>"` para cada bot listado; se challenge/403, ajustar regra ê¢â¬â critêÂ©rio de saêÂ­da explêÂ­cito |
 | IndexaêÂ§êÂ£o lenta | Esperado: janela de 2ê¢â¬â6 semanas em paralelo, nêÂ£o bloqueia F3; pedir indexaêÂ§êÂ£o manual das 20 pêÂ¡ginas no Search Console |
 | JSON-LD invêÂ¡lido | Validar no Rich Results Test / validator.schema.org antes do push |
 | PêÂ¡gina vaga que IA nêÂ£o cita | Template forêÂ§a: resposta direta no 1êÂº parêÂ¡grafo, nêÂºmeros, datas, listas, FAQ no fim |
 
 **CritêÂ©rios de saêÂ­da (verificêÂ¡veis):**
-1. As 20 pêÂ¡ginas estratêÂ©gicas respondem 200 em `https://ARCKHê AI/conhecimento/<slug>` **e** o HTML contêÂ©m o conteêÂºdo (nêÂ£o shell vazio).
+1. As 20 pêÂ¡ginas estratêÂ©gicas respondem 200 em `https://ARCKHÉ AI/conhecimento/<slug>` **e** o HTML contêÂ©m o conteêÂºdo (nêÂ£o shell vazio).
 2. `curl -A` com o user-agent de cada bot liberado retorna 200 + HTML em ê¢â°Â¥ 3 pêÂ¡ginas testadas.
 3. JSON-LD de 3 tipos diferentes passa no validador sem erro.
-4. Sitemap acessêÂ­vel em `ARCKHê AI/conhecimento/sitemap.xml` e enviado (screenshot/confirmaêÂ§êÂ£o do Nei).
+4. Sitemap acessêÂ­vel em `ARCKHÉ AI/conhecimento/sitemap.xml` e enviado (screenshot/confirmaêÂ§êÂ£o do Nei).
 5. Search Console mostra ê¢â°Â¥ 10 pêÂ¡ginas indexadas (critêÂ©rio da janela: atêÂ© 6 semanas, verificado em F4).
 
-**OrêÂ§amento:** 1 semana de build + 3 tentativas para o rewrite (falhou 3êâ ê¢â â fallback: subdomêÂ­nio `conhecimento.ARCKHê AI` via CNAME, registrado como decisêÂ£o); janela de indexaêÂ§êÂ£o de 6 semanas monitorada mas nêÂ£o bloqueante.
+**OrêÂ§amento:** 1 semana de build + 3 tentativas para o rewrite (falhou 3êâ ê¢â â fallback: subdomêÂ­nio `conhecimento.ARCKHÉ AI` via CNAME, registrado como decisêÂ£o); janela de indexaêÂ§êÂ£o de 6 semanas monitorada mas nêÂ£o bloqueante.
 
 ---
 
 ## F3 ê¢â¬â Agente de chat no site (war game do prompt original)
 
-**Objetivo:** widget de chat em `ARCKHê AI` com abas flutuantes de aêÂ§êÂ£o rêÂ¡pida ("Me guie pelo site"), tour guiado que navega pêÂ¡ginas reais narrando, qualificaêÂ§êÂ£o do visitante durante o tour, introduêÂ§êÂ£o natural da oferta diante de sinais de compra e captura de lead. CêÂ©rebro: Claude Haiku via Supabase Edge Function; conversas em Postgres; **o navegador nunca acessa a API do modelo**.
+**Objetivo:** widget de chat em `ARCKHÉ AI` com abas flutuantes de aêÂ§êÂ£o rêÂ¡pida ("Me guie pelo site"), tour guiado que navega pêÂ¡ginas reais narrando, qualificaêÂ§êÂ£o do visitante durante o tour, introduêÂ§êÂ£o natural da oferta diante de sinais de compra e captura de lead. CêÂ©rebro: Claude Haiku via Supabase Edge Function; conversas em Postgres; **o navegador nunca acessa a API do modelo**.
 
 ### Arquitetura
 

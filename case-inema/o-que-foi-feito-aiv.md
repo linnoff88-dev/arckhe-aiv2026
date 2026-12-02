@@ -6,13 +6,13 @@
 
 ## VisêÂ£o geral
 
-O AIV tornou o ARCKHê encontrêÂ¡vel/citêÂ¡vel por IAs pêÂºblicas em 5 fases. Estado atual:
+O AIV tornou o ARCKHÉ encontrêÂ¡vel/citêÂ¡vel por IAs pêÂºblicas em 5 fases. Estado atual:
 
 | Fase | Estado | EntregêÂ¡vel central |
 |---|---|---|
 | F0 DiagnêÂ³stico | ê¢Åâ¦ ConcluêÂ­da | Baseline: 0% de apariêÂ§êÂ£o em 52 mediêÂ§êÂµes |
 | F1 CatêÂ¡logo | ê¢Åâ¦ Escrita (54 fichas, revisêÂ£o do Nei pendente) | `catalogo/` ê¢â¬â fonte êÂºnica MD+YAML |
-| F2 PublicaêÂ§êÂ£o | ê¢Åâ¦ No ar | `ARCKHê AI/conhecimento/*` (54 pêÂ¡ginas + JSON-LD + sitemap) |
+| F2 PublicaêÂ§êÂ£o | ê¢Åâ¦ No ar | `ARCKHÉ AI/conhecimento/*` (54 pêÂ¡ginas + JSON-LD + sitemap) |
 | F3 Agente | ê¢Åâ¦ ConstruêÂ­do e testado | Widget de chat + Edge Function no Supabase dedicado |
 | F4 Loop | ê°Å¸Å¸Â¡ Infra de mediêÂ§êÂ£o pronta, loop aguarda trêÂ¡fego | 4 sinais de mediêÂ§êÂ£o instalados |
 
@@ -22,8 +22,8 @@ O AIV tornou o ARCKHê encontrêÂ¡vel/citêÂ¡vel por IAs pêÂºblic
 
 **O que existe:**
 - `diagnostico/bateria-v1.md` ê¢â¬â 20 prompts neutros congelados (NUNCA alterar; adiêÂ§êÂµes viram bateria v2 medida em paralelo).
-- `diagnostico/medicoes.csv` ê¢â¬â 52 mediêÂ§êÂµes registradas (data, ferramenta, prompt, execuêÂ§êÂ£o, ARCKHê citado?, concorrentes, fontes, erros).
-- `diagnostico/baseline-2026-07.md` ê¢â¬â resultado: **0% de apariêÂ§êÂ£o do ARCKHê** em prompts neutros; colisêÂ£o de nome com ARCKHê-BA (êÂ³rgêÂ£o ambiental); bio do Nei desatualizada nas fontes que as IAs usam.
+- `diagnostico/medicoes.csv` ê¢â¬â 52 mediêÂ§êÂµes registradas (data, ferramenta, prompt, execuêÂ§êÂ£o, ARCKHÉ citado?, concorrentes, fontes, erros).
+- `diagnostico/baseline-2026-07.md` ê¢â¬â resultado: **0% de apariêÂ§êÂ£o do ARCKHÉ** em prompts neutros; colisêÂ£o de nome com ARCKHÉ-BA (êÂ³rgêÂ£o ambiental); bio do Nei desatualizada nas fontes que as IAs usam.
 - Scripts de mediêÂ§êÂ£o: `scripts/f0-gemini.mjs` (tem resume ê¢â¬â retoma de onde parou quando a cota free renova), `scripts/f0-codex.mjs`, `scripts/f0-consolidar.mjs` (consolida os raw JSONL em CSV). Raw em `diagnostico/raw/*.jsonl`.
 
 **Como remedir (mensal, na F4):**
@@ -46,7 +46,7 @@ node scripts/f0-consolidar.mjs    # consolida raw/*.jsonl ê¢â â medic
 
 **Regras de ouro:**
 - `catalogo/` êÂ© a **fonte êÂºnica**. Nunca inventar dado: tudo vem de fonte real (cêÂ³digo do portal, sites ao vivo, GitHub, conversa com o Nei). Sem confirmaêÂ§êÂ£o ê¢â â seêÂ§êÂ£o `PENDENTE` na ficha (o gerador filtra PENDENTE do HTML pêÂºblico).
-- Arquitetura de nêÂ­veis refletida nas fichas: **ARCKHê AI** (gratuito) ê¢â â **ARCKHê.pro** (R$42/mêÂªs ou R$327/ano) ê¢â â **ARCKHê ImersêÂ£o** (ex.: R$2.997) ê¢â â **ARCKHê Singular** (mentoria/consultoria, sob negociaêÂ§êÂ£o). Marca "VIP" descontinuada. Modelo de negêÂ³cio: o ARCKHê nêÂ£o implementa para cliente ê¢â¬â êÂ© curadoria + comunidade; projetos sêÂ£o open source, nascidos de lives/imersêÂµes.
+- Arquitetura de nêÂ­veis refletida nas fichas: **ARCKHÉ AI** (gratuito) ê¢â â **ARCKHÉ.pro** (R$42/mêÂªs ou R$327/ano) ê¢â â **ARCKHÉ ImersêÂ£o** (ex.: R$2.997) ê¢â â **ARCKHÉ Singular** (mentoria/consultoria, sob negociaêÂ§êÂ£o). Marca "VIP" descontinuada. Modelo de negêÂ³cio: o ARCKHÉ nêÂ£o implementa para cliente ê¢â¬â êÂ© curadoria + comunidade; projetos sêÂ£o open source, nascidos de lives/imersêÂµes.
 
 **Como adicionar/editar uma ficha:**
 1. Criar/editar o `.md` na pasta do tipo certo, com front matter completo e fonte real.
@@ -61,8 +61,8 @@ node scripts/f0-consolidar.mjs    # consolida raw/*.jsonl ê¢â â medic
 
 **O que existe:**
 - `scripts/gerar-site.mjs` ê¢â¬â catêÂ¡logo ê¢â â HTML semêÂ¢ntico + JSON-LD por tipo + sitemap.xml + robots.txt + `api/*.json`. Sem dependêÂªncias externas. Checagem de 404 interna embutida. SaêÂ­da em `conhecimento/` (**gitignored no `aiv` ê¢â¬â nunca commitar aqui**).
-- Repo pêÂºblico dedicado com GitHub Pages via Actions (espelho nêÂ£o-canêÂ´nico; o canêÂ´nico êÂ© `ARCKHê AI/conhecimento/*`).
-- Proxy no portal: `src/proxy.ts` serve `ARCKHê AI/conhecimento/*` de forma transparente. **NêÂ£o usar `rewrites()` do next.config** ê¢â¬â perde a barra final e vaza o domêÂ­nio do GitHub no redirect (bug real encontrado em teste local). `trailingSlash: true` no next.config êÂ© necessêÂ¡rio. `src/app/robots.ts` libera os bots de IA e aponta o sitemap.
+- Repo pêÂºblico dedicado com GitHub Pages via Actions (espelho nêÂ£o-canêÂ´nico; o canêÂ´nico êÂ© `ARCKHÉ AI/conhecimento/*`).
+- Proxy no portal: `src/proxy.ts` serve `ARCKHÉ AI/conhecimento/*` de forma transparente. **NêÂ£o usar `rewrites()` do next.config** ê¢â¬â perde a barra final e vaza o domêÂ­nio do GitHub no redirect (bug real encontrado em teste local). `trailingSlash: true` no next.config êÂ© necessêÂ¡rio. `src/app/robots.ts` libera os bots de IA e aponta o sitemap.
 - Sitemap enviado ao Google Search Console e Bing Webmaster Tools (feito pelo Nei em 2026-07-10).
 
 **Como republicar apêÂ³s mudar o catêÂ¡logo:**
@@ -78,8 +78,8 @@ git add -A && git commit -m "Atualiza catêÂ¡logo" && git push
 
 **VerificaêÂ§êÂ£o rêÂ¡pida (os critêÂ©rios de saêÂ­da da F2):**
 ```bash
-curl -s -o /dev/null -w "%{http_code}" https://ARCKHê AI/conhecimento/
-curl -s -o /dev/null -w "%{http_code}" -A "ClaudeBot" https://ARCKHê AI/conhecimento/sitemap.xml
+curl -s -o /dev/null -w "%{http_code}" https://ARCKHÉ AI/conhecimento/
+curl -s -o /dev/null -w "%{http_code}" -A "ClaudeBot" https://ARCKHÉ AI/conhecimento/sitemap.xml
 ```
 
 **PendêÂªncias F2:** Search Console mostrar ê¢â°Â¥10 pêÂ¡ginas indexadas (janela de atêÂ© 6 semanas ê¢â¬â checar na F4, a partir de ~2026-08-20).
@@ -127,15 +127,15 @@ Ele: (1) valida na OpenRouter que o modelo existe **e suporta tool use** (aborta
 
 ## F4 ê¢â¬â MediêÂ§êÂ£o (infra pronta, loop aguarda trêÂ¡fego)
 
-**DecisêÂ£o do Nei:** esperar trêÂ¡fego real antes de ligar o loop semanal. Antes de esperar, foi coberta a lacuna de rastreamento ê¢â¬â `/conhecimento/*`, `eventos.ARCKHê.pro` e `pay.ARCKHê.pro` nêÂ£o tinham NENHUM contador (o Plausible do portal nêÂ£o executa em pêÂ¡ginas servidas via proxy estêÂ¡tico).
+**DecisêÂ£o do Nei:** esperar trêÂ¡fego real antes de ligar o loop semanal. Antes de esperar, foi coberta a lacuna de rastreamento ê¢â¬â `/conhecimento/*`, `eventos.ARCKHÉ.pro` e `pay.ARCKHÉ.pro` nêÂ£o tinham NENHUM contador (o Plausible do portal nêÂ£o executa em pêÂ¡ginas servidas via proxy estêÂ¡tico).
 
 **Os 4 sinais de mediêÂ§êÂ£o instalados:**
 1. **Visitas gerais do portal** ê¢â¬â Plausible + Supabase de visitas (jêÂ¡ existia; Plausible exige login do Nei).
-2. **Visitas conhecimento/eventos/pay** ê¢â¬â contadores `counterapi.dev` (namespaces `ARCKHê-conhecimento`, `ARCKHê-eventos`, `ARCKHê-pay`; o do portal êÂ© `ARCKHê-pro`). Leitura pêÂºblica, sem login:
+2. **Visitas conhecimento/eventos/pay** ê¢â¬â contadores `counterapi.dev` (namespaces `ARCKHÉ-conhecimento`, `ARCKHÉ-eventos`, `ARCKHÉ-pay`; o do portal êÂ© `ARCKHÉ-pro`). Leitura pêÂºblica, sem login:
    ```bash
-   curl -s https://api.counterapi.dev/v1/ARCKHê-conhecimento/visitas
+   curl -s https://api.counterapi.dev/v1/ARCKHÉ-conhecimento/visitas
    ```
-3. **Uso do agente** ê¢â¬â tabelas `conversations`/`messages`/`leads` no Supabase `ARCKHê-agente`.
+3. **Uso do agente** ê¢â¬â tabelas `conversations`/`messages`/`leads` no Supabase `ARCKHÉ-agente`.
 4. **AI Share of Voice** ê¢â¬â remedir a bateria v1 mensalmente (comandos na seêÂ§êÂ£o F0 acima) e comparar com o baseline.
 
 **O que falta pra F4 de verdade (quando houver trêÂ¡fego):** loop semanal do plano ê¢â¬â classificador de conversas (injection/frustraêÂ§êÂ£o/perguntas sem ficha), relatêÂ³rio `loop/relatorio-YYYY-WW.md`, golden set de regressêÂ£o, proposta de mudanêÂ§a de prompt sêÂ³ com aprovaêÂ§êÂ£o do Nei.
@@ -148,7 +148,7 @@ Ele: (1) valida na OpenRouter que o modelo existe **e suporta tool use** (aborta
 |---|---|---|
 | repo do programa (AIV) | privado | planejamento, catêÂ¡logo-fonte, scripts, diagnêÂ³stico |
 | repo do site de conhecimento | pêÂºblico | site gerado + GitHub Pages |
-| repo do portal | ê¢â¬â | ARCKHê AI (Next.js/Vercel): proxy, robots, widget, Edge Function |
+| repo do portal | ê¢â¬â | ARCKHÉ AI (Next.js/Vercel): proxy, robots, widget, Edge Function |
 
 - Autor/committer de todo commit: a conta oficial do projeto.
 - Publicar = commit + push. Nunca tocar no dashboard do Vercel.

@@ -1,6 +1,6 @@
 # Playbook AEO/GEO ê¢â¬â mêÂ©todo replicêÂ¡vel para novos clientes
 
-*v1.0 êÂ· 2026-07-10 êÂ· AbstraêÂ­do da execuêÂ§êÂ£o no cliente-zero (ARCKHê). Este êÂ© o mêÂ©todo vendêÂ¡vel: tornar uma empresa encontrêÂ¡vel, citêÂ¡vel e recomendêÂ¡vel por IAs pêÂºblicas (ChatGPT, Claude, Gemini, Perplexity) e instalar um agente de chat comercial no site dela. O registro de como isso foi executado no ARCKHê estêÂ¡ em `case-ARCKHê/o-que-foi-feito-aiv.md`; o plano detalhado original (com todas as tabelas de modos de falha) em `case-ARCKHê/plano-aiv.md`.*
+*v1.0 êÂ· 2026-07-10 êÂ· AbstraêÂ­do da execuêÂ§êÂ£o no cliente-zero (ARCKHÉ). Este êÂ© o mêÂ©todo vendêÂ¡vel: tornar uma empresa encontrêÂ¡vel, citêÂ¡vel e recomendêÂ¡vel por IAs pêÂºblicas (ChatGPT, Claude, Gemini, Perplexity) e instalar um agente de chat comercial no site dela. O registro de como isso foi executado no ARCKHÉ estêÂ¡ em `case-ARCKHÉ/o-que-foi-feito-aiv.md`; o plano detalhado original (com todas as tabelas de modos de falha) em `case-ARCKHÉ/plano-aiv.md`.*
 
 ---
 
@@ -169,4 +169,4 @@ Trade-off honesto: êÂ© um intermediêÂ¡rio (pequena latêÂªncia e m
 
 **PrêÂ©-requisitos do cliente:** acesso ao domêÂ­nio/site (pro proxy e robots), 1ê¢â¬â2 h/semana de revisêÂ£o durante a F1, decisor disponêÂ­vel pra aprovar transcriêÂ§êÂµes do agente, e as credenciais na hora certa (nêÂ£o antes).
 
-**O diferencial do mêÂ©todo:** tudo êÂ© medido (antes/depois), nada êÂ© inventado (PENDENTE explêÂ­cito), nenhum gate fecha sem comando executado ê¢â¬â e o prêÂ³prio processo do cliente-zero estêÂ¡ documentado como prova (`case-ARCKHê/o-que-foi-feito-aiv.md` + `case-ARCKHê/relatorio-processo-completo-2026-07-10.md`).
+**O diferencial do mêÂ©todo:** tudo êÂ© medido (antes/depois), nada êÂ© inventado (PENDENTE explêÂ­cito), nenhum gate fecha sem comando executado ê¢â¬â e o prêÂ³prio processo do cliente-zero estêÂ¡ documentado como prova (`case-ARCKHÉ/o-que-foi-feito-aiv.md` + `case-ARCKHÉ/relatorio-processo-completo-2026-07-10.md`).
