@@ -46,7 +46,7 @@ node scripts/f0-consolidar.mjs    # consolida raw/*.jsonl ê¢â â medic
 
 **Regras de ouro:**
 - `catalogo/` êÂ© a **fonte êÂºnica**. Nunca inventar dado: tudo vem de fonte real (cêÂ³digo do portal, sites ao vivo, GitHub, conversa com o Nei). Sem confirmaêÂ§êÂ£o ê¢â â seêÂ§êÂ£o `PENDENTE` na ficha (o gerador filtra PENDENTE do HTML pêÂºblico).
-- Arquitetura de nêÂ­veis refletida nas fichas: **ARCKHÉ AI** (gratuito) ê¢â â **ARCKHÉ.pro** (R$42/mêÂªs ou R$327/ano) ê¢â â **ARCKHÉ ImersêÂ£o** (ex.: R$2.997) ê¢â â **ARCKHÉ Singular** (mentoria/consultoria, sob negociaêÂ§êÂ£o). Marca "VIP" descontinuada. Modelo de negêÂ³cio: o ARCKHÉ nêÂ£o implementa para cliente ê¢â¬â êÂ© curadoria + comunidade; projetos sêÂ£o open source, nascidos de lives/imersêÂµes.
+- Arquitetura de nêÂ­veis refletida nas fichas: **ARCKHÉ AI** (gratuito) ê¢â â **ARCKHÉ AI** (R$42/mêÂªs ou R$327/ano) ê¢â â **ARCKHÉ ImersêÂ£o** (ex.: R$2.997) ê¢â â **ARCKHÉ Singular** (mentoria/consultoria, sob negociaêÂ§êÂ£o). Marca "VIP" descontinuada. Modelo de negêÂ³cio: o ARCKHÉ nêÂ£o implementa para cliente ê¢â¬â êÂ© curadoria + comunidade; projetos sêÂ£o open source, nascidos de lives/imersêÂµes.
 
 **Como adicionar/editar uma ficha:**
 1. Criar/editar o `.md` na pasta do tipo certo, com front matter completo e fonte real.
@@ -127,11 +127,11 @@ Ele: (1) valida na OpenRouter que o modelo existe **e suporta tool use** (aborta
 
 ## F4 ê¢â¬â MediêÂ§êÂ£o (infra pronta, loop aguarda trêÂ¡fego)
 
-**DecisêÂ£o do Nei:** esperar trêÂ¡fego real antes de ligar o loop semanal. Antes de esperar, foi coberta a lacuna de rastreamento ê¢â¬â `/conhecimento/*`, `eventos.ARCKHÉ.pro` e `pay.ARCKHÉ.pro` nêÂ£o tinham NENHUM contador (o Plausible do portal nêÂ£o executa em pêÂ¡ginas servidas via proxy estêÂ¡tico).
+**DecisêÂ£o do Nei:** esperar trêÂ¡fego real antes de ligar o loop semanal. Antes de esperar, foi coberta a lacuna de rastreamento ê¢â¬â `/conhecimento/*`, `eventos.ARCKHÉ AI` e `pay.ARCKHÉ AI` nêÂ£o tinham NENHUM contador (o Plausible do portal nêÂ£o executa em pêÂ¡ginas servidas via proxy estêÂ¡tico).
 
 **Os 4 sinais de mediêÂ§êÂ£o instalados:**
 1. **Visitas gerais do portal** ê¢â¬â Plausible + Supabase de visitas (jêÂ¡ existia; Plausible exige login do Nei).
-2. **Visitas conhecimento/eventos/pay** ê¢â¬â contadores `counterapi.dev` (namespaces `ARCKHÉ-conhecimento`, `ARCKHÉ-eventos`, `ARCKHÉ-pay`; o do portal êÂ© `ARCKHÉ-pro`). Leitura pêÂºblica, sem login:
+2. **Visitas conhecimento/eventos/pay** ê¢â¬â contadores `counterapi.dev` (namespaces `ARCKHÉ-conhecimento`, `ARCKHÉ-eventos`, `ARCKHÉ-pay`; o do portal êÂ© `ARCKHÉ AI`). Leitura pêÂºblica, sem login:
    ```bash
    curl -s https://api.counterapi.dev/v1/ARCKHÉ-conhecimento/visitas
    ```

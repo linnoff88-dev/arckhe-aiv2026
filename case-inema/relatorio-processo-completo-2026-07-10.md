@@ -14,7 +14,7 @@ Numa êÂºnica sessêÂ£o longa, avancei o programa AIV (AI Visibility do 
 ## Recursos que me foram informados e que usei
 
 - **Documentos do repo**: `doc/plano-aiv.md` (plano aprovado, com critêÂ©rios de saêÂ­da explêÂ­citos por fase), `doc/como_as_ias_publicas_conhecem_o_ARCKHÉ.md` (lista das 20 pêÂ¡ginas estratêÂ©gicas), `doc/catalogos_conhecimento_ARCKHÉ.md` (schema recomendado de fichas), `diagnostico/bateria-v1.md` (as 20 perguntas reais testadas na F0).
-- **Fontes de fato**: cêÂ³digo-fonte do portal, sites ao vivo (`ARCKHÉ AI`, `ARCKHÉ.pro`, `eventos.ARCKHÉ.pro`, `pay.ARCKHÉ.pro`) buscados ao vivo, GitHub oficial do ARCKHÉ.
+- **Fontes de fato**: cêÂ³digo-fonte do portal, sites ao vivo (`ARCKHÉ AI`, `ARCKHÉ AI`, `eventos.ARCKHÉ AI`, `pay.ARCKHÉ AI`) buscados ao vivo, GitHub oficial do ARCKHÉ.
 - **DecisêÂµes de negêÂ³cio que o Nei me deu em conversa** (nêÂ£o estavam documentadas antes): o ARCKHÉ nêÂ£o implementa sob contrato, êÂ© curadoria + comunidade; a ARCKHÉê.VIP foi descontinuada; a arquitetura final êÂ© club ê¢â â pro ê¢â â ImersêÂ£o ê¢â â Singular; o cêÂ©rebro do agente êÂ© OpenRouter (nêÂ£o API Anthropic direta); o backend do agente deve ser um Supabase **separado** do que o portal jêÂ¡ usa.
 - **Credenciais que o Nei forneceu no momento em que precisei**: escopo `workflow` do `gh` (F2), login do `supabase` CLI (F3), chave da OpenRouter (F3).
 - **Ferramentas**: fetch de pêÂ¡ginas ao vivo pra pesquisa (nunca inventar dado), `agent-browser` pra testar o widget de verdade num navegador, Bash pra builds/testes/deploys, Supabase CLI, GitHub CLI.
@@ -27,7 +27,7 @@ Numa êÂºnica sessêÂ£o longa, avancei o programa AIV (AI Visibility do 
 - **Proxy no portal**: `src/proxy.ts` + `trailingSlash: true` + `src/app/robots.ts`, servindo `ARCKHÉ AI/conhecimento/*` de forma transparente.
 - **Agente de chat**: Supabase dedicado `ARCKHÉ-agente`, schema Postgres (`conversations`/`messages`/`leads`/`catalogo_fichas`/`injection_flags`), Edge Function `chat` (OpenRouter/Claude Haiku, tools `navigate_to`/`capture_lead`, rate limit, heurêÂ­stica de suspeita de injection), widget vanilla TS em shadow DOM.
 - **SuêÂ­te de teste adversarial**: `scripts/suite-adversarial.mjs`, 22 ataques rodados contra a funêÂ§êÂ£o real.
-- **Rastreamento de visita** adicionado em 3 frentes que estavam sem nenhum dado: `/conhecimento/*`, `eventos.ARCKHÉ.pro`, `pay.ARCKHÉ.pro` (mesmo padrêÂ£o `counterapi.dev` que `ARCKHÉ.pro` jêÂ¡ usava).
+- **Rastreamento de visita** adicionado em 3 frentes que estavam sem nenhum dado: `/conhecimento/*`, `eventos.ARCKHÉ AI`, `pay.ARCKHÉ AI` (mesmo padrêÂ£o `counterapi.dev` que `ARCKHÉ AI` jêÂ¡ usava).
 - Fix de um bug real no portal (cards de curso/projeto redirecionando pro lugar errado).
 
 ## Como cheguei a esse resultado
@@ -96,5 +96,5 @@ NêÂ£o declarei nenhum critêÂ©rio de saêÂ­da como cumprido sem rod
 
 - **Disciplina de nêÂ£o inventar dado de negêÂ³cio.** Toda vez que uma informaêÂ§êÂ£o nêÂ£o estava confirmada (preêÂ§o do Singular, nome final da oferta, se APIs-para-iniciantes existe como curso), registrei como `PENDENTE` em vez de preencher com algo plausêÂ­vel.
 - **Reagir a correêÂ§êÂµes em vez de deixar inconsistêÂªncia acumular.** Quando o modelo de negêÂ³cio mudou 3 vezes ao longo da sessêÂ£o (curadoria-nêÂ£o-implementaêÂ§êÂ£o ê¢â â transiêÂ§êÂ£o do VIP ê¢â â arquitetura final de 4 nêÂ­veis), voltei e corrigi tudo que jêÂ¡ existia baseado na versêÂ£o anterior, em vez de deixar fichas contraditêÂ³rias entre si.
-- **Identificar lacunas que ninguêÂ©m pediu explicitamente.** A ausêÂªncia total de rastreamento em `/conhecimento/`, `eventos.ARCKHÉ.pro` e `pay.ARCKHÉ.pro` nêÂ£o foi apontada pelo Nei ê¢â¬â eu percebi ao verificar como o Plausible do portal funciona (nêÂ£o executa em pêÂ¡ginas via proxy estêÂ¡tico) e corrigi antes que isso virasse um perêÂ­odo inteiro de dados perdidos.
+- **Identificar lacunas que ninguêÂ©m pediu explicitamente.** A ausêÂªncia total de rastreamento em `/conhecimento/`, `eventos.ARCKHÉ AI` e `pay.ARCKHÉ AI` nêÂ£o foi apontada pelo Nei ê¢â¬â eu percebi ao verificar como o Plausible do portal funciona (nêÂ£o executa em pêÂ¡ginas via proxy estêÂ¡tico) e corrigi antes que isso virasse um perêÂ­odo inteiro de dados perdidos.
 - **TransparêÂªncia sobre um erro real** (a chave exposta) em vez de omitir.
