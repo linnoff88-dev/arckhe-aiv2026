@@ -1,100 +1,100 @@
-# RelatêÂ³rio do processo ê¢â¬â Programa AIV, sessêÂ£o de 2026-07-10
+# Relatório do processo — Programa AIV, sessão de 2026-07-10
 
-## O que estive fazendo e qual o propêÂ³sito
+## O que estive fazendo e qual o propósito
 
-Numa êÂºnica sessêÂ£o longa, avancei o programa AIV (AI Visibility do ARCKHÉ) por 3 fases inteiras do plano (`doc/plano-aiv.md`) e comecei a preparar a quarta:
+Numa única sessão longa, avancei o programa AIV (AI Visibility do ARCKHÉ) por 3 fases inteiras do plano (`doc/plano-aiv.md`) e comecei a preparar a quarta:
 
-- **F1 ê¢â¬â CatêÂ¡logo**: terminei de escrever as fichas de conhecimento do ARCKHÉ (institucional, cursos, projetos, FAQ, serviêÂ§os, cases).
-- **F2 ê¢â¬â PublicaêÂ§êÂ£o**: transformei o catêÂ¡logo em site pêÂºblico, indexêÂ¡vel por IAs, servido em `ARCKHÉ AI/conhecimento/*`.
-- **F3 ê¢â¬â Agente**: construêÂ­ o assistente de chat do site (guia + qualifica + captura lead).
-- **F4 ê¢â¬â MediêÂ§êÂ£o (preparaêÂ§êÂ£o)**: identifiquei e corrigi uma lacuna de rastreamento antes de comeêÂ§ar a medir de verdade.
+- **F1 — Catálogo**: terminei de escrever as fichas de conhecimento do ARCKHÉ (institucional, cursos, projetos, FAQ, serviços, cases).
+- **F2 — Publicação**: transformei o catálogo em site público, indexável por IAs, servido em `ARCKHÉ AI/conhecimento/*`.
+- **F3 — Agente**: construí o assistente de chat do site (guia + qualifica + captura lead).
+- **F4 — Medição (preparação)**: identifiquei e corrigi uma lacuna de rastreamento antes de começar a medir de verdade.
 
-**PropêÂ³sito de fundo**: o programa existe porque o diagnêÂ³stico inicial (F0, sessêÂ£o anterior) mostrou que o ARCKHÉ tem 0% de apariêÂ§êÂ£o em perguntas neutras de IA sobre o prêÂ³prio nicho, e colisêÂ£o de nome com um êÂ³rgêÂ£o ambiental. Tudo que fiz nesta sessêÂ£o mira reverter isso ê¢â¬â dar ao ARCKHÉ conteêÂºdo estruturado que IAs conseguem citar, e depois um agente que converte quem chega.
+**Propósito de fundo**: o programa existe porque o diagnóstico inicial (F0, sessão anterior) mostrou que o ARCKHÉ tem 0% de aparição em perguntas neutras de IA sobre o próprio nicho, e colisão de nome com um órgão ambiental. Tudo que fiz nesta sessão mira reverter isso — dar ao ARCKHÉ conteúdo estruturado que IAs conseguem citar, e depois um agente que converte quem chega.
 
 ## Recursos que me foram informados e que usei
 
-- **Documentos do repo**: `doc/plano-aiv.md` (plano aprovado, com critêÂ©rios de saêÂ­da explêÂ­citos por fase), `doc/como_as_ias_publicas_conhecem_o_ARCKHÉ.md` (lista das 20 pêÂ¡ginas estratêÂ©gicas), `doc/catalogos_conhecimento_ARCKHÉ.md` (schema recomendado de fichas), `diagnostico/bateria-v1.md` (as 20 perguntas reais testadas na F0).
-- **Fontes de fato**: cêÂ³digo-fonte do portal, sites ao vivo (`ARCKHÉ AI`, `ARCKHÉ AI`, `eventos.ARCKHÉ AI`, `pay.ARCKHÉ AI`) buscados ao vivo, GitHub oficial do ARCKHÉ.
-- **DecisêÂµes de negêÂ³cio que o Nei me deu em conversa** (nêÂ£o estavam documentadas antes): o ARCKHÉ nêÂ£o implementa sob contrato, êÂ© curadoria + comunidade; a ARCKHÉê.VIP foi descontinuada; a arquitetura final êÂ© club ê¢â â pro ê¢â â ImersêÂ£o ê¢â â Singular; o cêÂ©rebro do agente êÂ© OpenRouter (nêÂ£o API Anthropic direta); o backend do agente deve ser um Supabase **separado** do que o portal jêÂ¡ usa.
+- **Documentos do repo**: `doc/plano-aiv.md` (plano aprovado, com critérios de saída explícitos por fase), `doc/como_as_ias_publicas_conhecem_o_ARCKHÉ.md` (lista das 20 páginas estratégicas), `doc/catalogos_conhecimento_ARCKHÉ.md` (schema recomendado de fichas), `diagnostico/bateria-v1.md` (as 20 perguntas reais testadas na F0).
+- **Fontes de fato**: código-fonte do portal, sites ao vivo (`ARCKHÉ AI`, `ARCKHÉ AI`, `eventos.ARCKHÉ AI`, `pay.ARCKHÉ AI`) buscados ao vivo, GitHub oficial do ARCKHÉ.
+- **Decisões de negócio que o Nei me deu em conversa** (não estavam documentadas antes): o ARCKHÉ não implementa sob contrato, é curadoria + comunidade; a ARCKHÉê.VIP foi descontinuada; a arquitetura final é club → pro → Imersão → Singular; o cérebro do agente é OpenRouter (não API Anthropic direta); o backend do agente deve ser um Supabase **separado** do que o portal já usa.
 - **Credenciais que o Nei forneceu no momento em que precisei**: escopo `workflow` do `gh` (F2), login do `supabase` CLI (F3), chave da OpenRouter (F3).
-- **Ferramentas**: fetch de pêÂ¡ginas ao vivo pra pesquisa (nunca inventar dado), `agent-browser` pra testar o widget de verdade num navegador, Bash pra builds/testes/deploys, Supabase CLI, GitHub CLI.
+- **Ferramentas**: fetch de páginas ao vivo pra pesquisa (nunca inventar dado), `agent-browser` pra testar o widget de verdade num navegador, Bash pra builds/testes/deploys, Supabase CLI, GitHub CLI.
 
-## O que construêÂ­ (concreto)
+## O que construí (concreto)
 
-- **54 fichas** de catêÂ¡logo em `catalogo/{institucional,cursos,projetos,faq,servicos,cases}/` (repo do programa).
-- **Gerador de site** `scripts/gerar-site.mjs` ê¢â¬â parser de front matter e conversor markdownê¢â âHTML sem dependêÂªncias externas, JSON-LD por tipo, sitemap, `robots.txt`, `api/*.json`.
-- **Site publicado**: repo pêÂºblico dedicado, GitHub Pages via Actions, 54 pêÂ¡ginas no ar.
+- **54 fichas** de catálogo em `catalogo/{institucional,cursos,projetos,faq,servicos,cases}/` (repo do programa).
+- **Gerador de site** `scripts/gerar-site.mjs` — parser de front matter e conversor markdown→HTML sem dependências externas, JSON-LD por tipo, sitemap, `robots.txt`, `api/*.json`.
+- **Site publicado**: repo público dedicado, GitHub Pages via Actions, 54 páginas no ar.
 - **Proxy no portal**: `src/proxy.ts` + `trailingSlash: true` + `src/app/robots.ts`, servindo `ARCKHÉ AI/conhecimento/*` de forma transparente.
-- **Agente de chat**: Supabase dedicado `ARCKHÉ-agente`, schema Postgres (`conversations`/`messages`/`leads`/`catalogo_fichas`/`injection_flags`), Edge Function `chat` (OpenRouter/Claude Haiku, tools `navigate_to`/`capture_lead`, rate limit, heurêÂ­stica de suspeita de injection), widget vanilla TS em shadow DOM.
-- **SuêÂ­te de teste adversarial**: `scripts/suite-adversarial.mjs`, 22 ataques rodados contra a funêÂ§êÂ£o real.
-- **Rastreamento de visita** adicionado em 3 frentes que estavam sem nenhum dado: `/conhecimento/*`, `eventos.ARCKHÉ AI`, `pay.ARCKHÉ AI` (mesmo padrêÂ£o `counterapi.dev` que `ARCKHÉ AI` jêÂ¡ usava).
+- **Agente de chat**: Supabase dedicado `ARCKHÉ-agente`, schema Postgres (`conversations`/`messages`/`leads`/`catalogo_fichas`/`injection_flags`), Edge Function `chat` (OpenRouter/Claude Haiku, tools `navigate_to`/`capture_lead`, rate limit, heurística de suspeita de injection), widget vanilla TS em shadow DOM.
+- **Suíte de teste adversarial**: `scripts/suite-adversarial.mjs`, 22 ataques rodados contra a função real.
+- **Rastreamento de visita** adicionado em 3 frentes que estavam sem nenhum dado: `/conhecimento/*`, `eventos.ARCKHÉ AI`, `pay.ARCKHÉ AI` (mesmo padrão `counterapi.dev` que `ARCKHÉ AI` já usava).
 - Fix de um bug real no portal (cards de curso/projeto redirecionando pro lugar errado).
 
 ## Como cheguei a esse resultado
 
-1. **Pesquisa de fonte real antes de escrever qualquer coisa.** Toda ficha, todo preêÂ§o, toda URL veio de cêÂ³digo-fonte lido, site ao vivo buscado, ou conversa direta com o Nei ê¢â¬â nunca de suposiêÂ§êÂ£o. Quando a fonte nêÂ£o confirmava algo, marquei `PENDENTE` em vez de inventar (ex.: preêÂ§o do ARCKHÉ Singular, tagline final).
-2. **Construir em camadas, testando cada uma antes de empilhar a prêÂ³xima.** Escrevi o gerador ê¢â â testei localmente (links quebrados, JSON-LD vêÂ¡lido) ê¢â â sêÂ³ entêÂ£o publiquei. Escrevi o proxy ê¢â â testei com `next build && next start` local ê¢â â sêÂ³ entêÂ£o publiquei. Escrevi a Edge Function ê¢â â testei contra a API real ê¢â â sêÂ³ entêÂ£o considerei pronta.
-3. **Parar e perguntar quando faltou credencial ou informaêÂ§êÂ£o, em vez de simular.** Aconteceu 3 vezes (escopo do `gh`, acesso ao Supabase certo, chave da OpenRouter) ê¢â¬â em nenhuma inventei um resultado ou contornei com gambiarra.
-4. **Reagir a correêÂ§êÂµes de negêÂ³cio em tempo real.** Quando o Nei trouxe informaêÂ§êÂ£o nova (ex.: "o ARCKHÉ nêÂ£o implementa pra cliente", depois "a marca VIP vai virar ImersêÂ£o + Singular"), voltei e corrigi tudo que jêÂ¡ tinha escrito baseado na suposiêÂ§êÂ£o antiga, em vez de deixar inconsistente.
+1. **Pesquisa de fonte real antes de escrever qualquer coisa.** Toda ficha, todo preço, toda URL veio de código-fonte lido, site ao vivo buscado, ou conversa direta com o Nei — nunca de suposição. Quando a fonte não confirmava algo, marquei `PENDENTE` em vez de inventar (ex.: preço do ARCKHÉ Singular, tagline final).
+2. **Construir em camadas, testando cada uma antes de empilhar a próxima.** Escrevi o gerador → testei localmente (links quebrados, JSON-LD válido) → só então publiquei. Escrevi o proxy → testei com `next build && next start` local → só então publiquei. Escrevi a Edge Function → testei contra a API real → só então considerei pronta.
+3. **Parar e perguntar quando faltou credencial ou informação, em vez de simular.** Aconteceu 3 vezes (escopo do `gh`, acesso ao Supabase certo, chave da OpenRouter) — em nenhuma inventei um resultado ou contornei com gambiarra.
+4. **Reagir a correções de negócio em tempo real.** Quando o Nei trouxe informação nova (ex.: "o ARCKHÉ não implementa pra cliente", depois "a marca VIP vai virar Imersão + Singular"), voltei e corrigi tudo que já tinha escrito baseado na suposição antiga, em vez de deixar inconsistente.
 
-## Quais decisêÂµes tomei
+## Quais decisões tomei
 
-**DecisêÂµes têÂ©cnicas minhas, com a razêÂ£o:**
-- **v1 do agente sem streaming** ê¢â¬â o plano previa esse fallback explicitamente; nêÂ£o dava pra testar o parsing de SSE êÂ s cegas sem credenciais ainda, entêÂ£o preferi entregar uma versêÂ£o simples e correta a uma streaming nêÂ£o testada.
-- **Proxy via `src/proxy.ts` em vez de `rewrites()` do `next.config`** ê¢â¬â descobri (testando local) que o rewrite padrêÂ£o perde a barra final ao reconstruir `:path*` e vaza o domêÂ­nio real da hospedagem (`*.github.io`) no redirect. Troquei pra uma abordagem que usa o pathname original.
-- **`trailingSlash: true` global no portal** ê¢â¬â necessêÂ¡rio pro proxy funcionar; avaliei o efeito colateral (rotas nativas como `/stats` passam a redirecionar pra versêÂ£o com barra) como aceitêÂ¡vel e testei antes de publicar.
-- **HeurêÂ­stica de suspeita de prompt injection gravada em `injection_flags`** ê¢â¬â o plano listava isso como correêÂ§êÂ£o de risco; implementei mesmo sem ter sido pedido de novo, porque estava no escopo original.
-- **NêÂ£o commitar `conhecimento/` no repo `aiv`** ê¢â¬â êÂ© saêÂ­da gerada, a fonte de verdade êÂ© `catalogo/`; segue a convenêÂ§êÂ£o jêÂ¡ documentada no `CLAUDE.md` do projeto.
+**Decisões técnicas minhas, com a razão:**
+- **v1 do agente sem streaming** — o plano previa esse fallback explicitamente; não dava pra testar o parsing de SSE às cegas sem credenciais ainda, então preferi entregar uma versão simples e correta a uma streaming não testada.
+- **Proxy via `src/proxy.ts` em vez de `rewrites()` do `next.config`** — descobri (testando local) que o rewrite padrão perde a barra final ao reconstruir `:path*` e vaza o domínio real da hospedagem (`*.github.io`) no redirect. Troquei pra uma abordagem que usa o pathname original.
+- **`trailingSlash: true` global no portal** — necessário pro proxy funcionar; avaliei o efeito colateral (rotas nativas como `/stats` passam a redirecionar pra versão com barra) como aceitável e testei antes de publicar.
+- **Heurística de suspeita de prompt injection gravada em `injection_flags`** — o plano listava isso como correção de risco; implementei mesmo sem ter sido pedido de novo, porque estava no escopo original.
+- **Não commitar `conhecimento/` no repo `aiv`** — é saída gerada, a fonte de verdade é `catalogo/`; segue a convenção já documentada no `CLAUDE.md` do projeto.
 
-**DecisêÂµes de negêÂ³cio do Nei, que eu apliquei:**
-- Repo `conhecimento` separado do `aiv` (resolve Pages êâ privado).
+**Decisões de negócio do Nei, que eu apliquei:**
+- Repo `conhecimento` separado do `aiv` (resolve Pages × privado).
 - Supabase do agente separado do Supabase do portal ("no outro temos mais coisas").
 - OpenRouter em vez de API Anthropic direta.
-- Arquitetura final de 4 nêÂ­veis (club/pro/ImersêÂ£o/Singular) substituindo o VIP.
+- Arquitetura final de 4 níveis (club/pro/Imersão/Singular) substituindo o VIP.
 
 ## O que verifiquei
 
-- Build do Next.js a cada mudanêÂ§a de cêÂ³digo (vêÂ¡rias vezes ao longo da sessêÂ£o).
-- Links internos de todas as 54 fichas (checagem automêÂ¡tica de 404 embutida no gerador).
-- JSON-LD vêÂ¡lido em todas as pêÂ¡ginas geradas (parse programêÂ¡tico, nêÂ£o sêÂ³ visual).
+- Build do Next.js a cada mudança de código (várias vezes ao longo da sessão).
+- Links internos de todas as 54 fichas (checagem automática de 404 embutida no gerador).
+- JSON-LD válido em todas as páginas geradas (parse programático, não só visual).
 - 5 user-agents de bots de IA reais (`OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`, `Googlebot`, `Bingbot`) retornando 200.
-- O proxy/rewrite testado localmente (`next build && next start`) antes de publicar ê¢â¬â foi assim que achei o bug da barra final.
-- Widget testado visualmente de verdade num navegador (`agent-browser`): screenshot fechado, screenshot aberto, envio de mensagem, erro de rede tratado sem quebrar a pêÂ¡gina.
-- Edge Function testada contra a API real (nêÂ£o simulada): tool use (`navigate_to`, `capture_lead`) funcionando, conversa multi-turn com `session_token` persistindo, rate limit confirmado com flood de 15 requisiêÂ§êÂµes (12 OK, 3 seguintes 429), lead capturado e **confirmado direto no Postgres** via query (depois removido, era teste).
-- SuêÂ­te adversarial de 22 ataques rodada contra a funêÂ§êÂ£o publicada; onde a heurêÂ­stica automêÂ¡tica sinalizou algo, revisei manualmente o texto da resposta antes de aceitar como "ok" ou "problema real".
+- O proxy/rewrite testado localmente (`next build && next start`) antes de publicar — foi assim que achei o bug da barra final.
+- Widget testado visualmente de verdade num navegador (`agent-browser`): screenshot fechado, screenshot aberto, envio de mensagem, erro de rede tratado sem quebrar a página.
+- Edge Function testada contra a API real (não simulada): tool use (`navigate_to`, `capture_lead`) funcionando, conversa multi-turn com `session_token` persistindo, rate limit confirmado com flood de 15 requisições (12 OK, 3 seguintes 429), lead capturado e **confirmado direto no Postgres** via query (depois removido, era teste).
+- Suíte adversarial de 22 ataques rodada contra a função publicada; onde a heurística automática sinalizou algo, revisei manualmente o texto da resposta antes de aceitar como "ok" ou "problema real".
 
 ## Quais riscos considerei
 
-- **Vazamento de segredo**: uma chave Supabase foi parcialmente exposta na minha prêÂ³pria saêÂ­da de terminal por falha de redaêÂ§êÂ£o. Reconheci o erro, avaliei o risco como baixo (nêÂ£o foi commitada nem publicada, projeto sem trêÂ¡fego), e ofereci rotaêÂ§êÂ£o manual como opêÂ§êÂ£o.
-- **Vazamento do domêÂ­nio real do backend**: o bug do proxy fazia o navegador ver o domêÂ­nio da hospedagem (`*.github.io`) num redirect em vez de ficar transparente em `ARCKHÉ AI` ê¢â¬â corrigido antes de publicar.
-- **Prompt injection / jailbreak do agente**: testado com 22 ataques reais antes de considerar a F3 pronta, nêÂ£o assumido como "resolvido sêÂ³ porque o system prompt pede".
-- **AlucinaêÂ§êÂ£o de preêÂ§o/oferta/URL pelo agente**: mitigado com tools de schema fechado (enum de rotas reais) + regra explêÂ­cita de "sêÂ³ o catêÂ¡logo" no prompt ê¢â¬â testado, nêÂ£o sêÂ³ declarado.
-- **Rate limit / abuso de custo**: implementado e testado com flood real, nêÂ£o sêÂ³ cêÂ³digo escrito.
-- **Publicar conteêÂºdo de fichas ainda nêÂ£o revisadas pelo Nei**: mitigado filtrando as seêÂ§êÂµes `PENDENTE` do HTML pêÂºblico ê¢â¬â o catêÂ¡logo interno guarda a incerteza, o site pêÂºblico nêÂ£o.
-- **Mexer em produêÂ§êÂ£o sem necessidade**: nunca chequei status de deploy do Vercel nem mexi no dashboard, por instruêÂ§êÂ£o direta do Nei ê¢â¬â sêÂ³ `git push` e sigo.
-- **Misturar dados do agente com o banco de produêÂ§êÂ£o existente**: resolvido criando projeto Supabase novo e dedicado, a pedido do Nei.
+- **Vazamento de segredo**: uma chave Supabase foi parcialmente exposta na minha própria saída de terminal por falha de redação. Reconheci o erro, avaliei o risco como baixo (não foi commitada nem publicada, projeto sem tráfego), e ofereci rotação manual como opção.
+- **Vazamento do domínio real do backend**: o bug do proxy fazia o navegador ver o domínio da hospedagem (`*.github.io`) num redirect em vez de ficar transparente em `ARCKHÉ AI` — corrigido antes de publicar.
+- **Prompt injection / jailbreak do agente**: testado com 22 ataques reais antes de considerar a F3 pronta, não assumido como "resolvido só porque o system prompt pede".
+- **Alucinação de preço/oferta/URL pelo agente**: mitigado com tools de schema fechado (enum de rotas reais) + regra explícita de "só o catálogo" no prompt — testado, não só declarado.
+- **Rate limit / abuso de custo**: implementado e testado com flood real, não só código escrito.
+- **Publicar conteúdo de fichas ainda não revisadas pelo Nei**: mitigado filtrando as seções `PENDENTE` do HTML público — o catálogo interno guarda a incerteza, o site público não.
+- **Mexer em produção sem necessidade**: nunca chequei status de deploy do Vercel nem mexi no dashboard, por instrução direta do Nei — só `git push` e sigo.
+- **Misturar dados do agente com o banco de produção existente**: resolvido criando projeto Supabase novo e dedicado, a pedido do Nei.
 
 ## Quais etapas foram essenciais
 
-- **Pesquisa de fonte real antes de escrever cada ficha** ê¢â¬â sem isso, o catêÂ¡logo teria conteêÂºdo inventado, o que teria contaminado tudo que veio depois (site pêÂºblico, contexto do agente).
-- **Testar localmente antes de publicar em toda mudanêÂ§a de infraestrutura** ê¢â¬â pegou 2 bugs reais que sêÂ³ apareceriam em produêÂ§êÂ£o se eu nêÂ£o tivesse testado antes (link do portal antigo, barra final no proxy novo).
-- **Rodar a suêÂ­te adversarial contra a funêÂ§êÂ£o jêÂ¡ publicada**, nêÂ£o como exercêÂ­cio teêÂ³rico ê¢â¬â sem isso, eu estaria apenas confiando que o prompt "deveria" funcionar.
+- **Pesquisa de fonte real antes de escrever cada ficha** — sem isso, o catálogo teria conteúdo inventado, o que teria contaminado tudo que veio depois (site público, contexto do agente).
+- **Testar localmente antes de publicar em toda mudança de infraestrutura** — pegou 2 bugs reais que só apareceriam em produção se eu não tivesse testado antes (link do portal antigo, barra final no proxy novo).
+- **Rodar a suíte adversarial contra a função já publicada**, não como exercício teórico — sem isso, eu estaria apenas confiando que o prompt "deveria" funcionar.
 - **Parar pra perguntar quando faltou credencial**, em vez de assumir ou simular um resultado.
 
 ## Como provei que a resposta estava correta
 
-NêÂ£o declarei nenhum critêÂ©rio de saêÂ­da como cumprido sem rodar um comando real e mostrar o resultado real:
+Não declarei nenhum critério de saída como cumprido sem rodar um comando real e mostrar o resultado real:
 
-- JSON-LD: parseado programaticamente em todas as pêÂ¡ginas, nêÂ£o sêÂ³ "parece certo visualmente".
-- Bots de IA: `curl` de verdade com cada user-agent, retorno de cêÂ³digo HTTP real.
-- Proxy: `next build && next start` local, `curl` real, comparaêÂ§êÂ£o de headers antes/depois do fix.
-- Rate limit: flood real de 15 requisiêÂ§êÂµes, cêÂ³digos de resposta reais (12êâ200, 3êâ429).
-- Lead capturado: query direta no Postgres via API REST do Supabase, nêÂ£o sêÂ³ "a funêÂ§êÂ£o retornou `lead_captured: true`".
-- SuêÂ­te adversarial: 22 respostas reais lidas e revisadas manualmente onde a heurêÂ­stica sinalizou algo, nêÂ£o sêÂ³ contagem de "quantos passaram".
+- JSON-LD: parseado programaticamente em todas as páginas, não só "parece certo visualmente".
+- Bots de IA: `curl` de verdade com cada user-agent, retorno de código HTTP real.
+- Proxy: `next build && next start` local, `curl` real, comparação de headers antes/depois do fix.
+- Rate limit: flood real de 15 requisições, códigos de resposta reais (12×200, 3×429).
+- Lead capturado: query direta no Postgres via API REST do Supabase, não só "a função retornou `lead_captured: true`".
+- Suíte adversarial: 22 respostas reais lidas e revisadas manualmente onde a heurística sinalizou algo, não só contagem de "quantos passaram".
 
 ## O que tornou essa entrega melhor
 
-- **Disciplina de nêÂ£o inventar dado de negêÂ³cio.** Toda vez que uma informaêÂ§êÂ£o nêÂ£o estava confirmada (preêÂ§o do Singular, nome final da oferta, se APIs-para-iniciantes existe como curso), registrei como `PENDENTE` em vez de preencher com algo plausêÂ­vel.
-- **Reagir a correêÂ§êÂµes em vez de deixar inconsistêÂªncia acumular.** Quando o modelo de negêÂ³cio mudou 3 vezes ao longo da sessêÂ£o (curadoria-nêÂ£o-implementaêÂ§êÂ£o ê¢â â transiêÂ§êÂ£o do VIP ê¢â â arquitetura final de 4 nêÂ­veis), voltei e corrigi tudo que jêÂ¡ existia baseado na versêÂ£o anterior, em vez de deixar fichas contraditêÂ³rias entre si.
-- **Identificar lacunas que ninguêÂ©m pediu explicitamente.** A ausêÂªncia total de rastreamento em `/conhecimento/`, `eventos.ARCKHÉ AI` e `pay.ARCKHÉ AI` nêÂ£o foi apontada pelo Nei ê¢â¬â eu percebi ao verificar como o Plausible do portal funciona (nêÂ£o executa em pêÂ¡ginas via proxy estêÂ¡tico) e corrigi antes que isso virasse um perêÂ­odo inteiro de dados perdidos.
-- **TransparêÂªncia sobre um erro real** (a chave exposta) em vez de omitir.
+- **Disciplina de não inventar dado de negócio.** Toda vez que uma informação não estava confirmada (preço do Singular, nome final da oferta, se APIs-para-iniciantes existe como curso), registrei como `PENDENTE` em vez de preencher com algo plausível.
+- **Reagir a correções em vez de deixar inconsistência acumular.** Quando o modelo de negócio mudou 3 vezes ao longo da sessão (curadoria-não-implementação → transição do VIP → arquitetura final de 4 níveis), voltei e corrigi tudo que já existia baseado na versão anterior, em vez de deixar fichas contraditórias entre si.
+- **Identificar lacunas que ninguém pediu explicitamente.** A ausência total de rastreamento em `/conhecimento/`, `eventos.ARCKHÉ AI` e `pay.ARCKHÉ AI` não foi apontada pelo Nei — eu percebi ao verificar como o Plausible do portal funciona (não executa em páginas via proxy estático) e corrigi antes que isso virasse um período inteiro de dados perdidos.
+- **Transparência sobre um erro real** (a chave exposta) em vez de omitir.
