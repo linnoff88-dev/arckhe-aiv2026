@@ -185,7 +185,7 @@ No cliente-zero isso é `scripts/trocar-modelo.mjs` (ver `case-arckhe/o-que-foi-
 ## Resultado do cliente-zero (resumo)
 
 - **Antes (F0):** 0% de aparição do ARCKHÉ AI em 52 medições de prompts neutros; colisão de nome com órgão público homônimo.
-- **Construído:** 54 fichas de catálogo → site indexável em `https://linnoff88-dev.github.io/arckhe-aiv2026/conhecimento/*` (JSON-LD, sitemap, bots de IA liberados e testados) → agente de chat com gates de segurança comprovados (22 ataques, 0 vazamentos) → 4 sinais de medição instalados.
+- **Construído:** 54 fichas de catálogo → site indexável em `https://linnoff88-dev.github.io/arckhe-aiv2026/conhecimento/ (JSON-LD, sitemap, bots de IA liberados e testados) → agente de chat com gates de segurança comprovados (22 ataques, 0 vazamentos) → 4 sinais de medição instalados.
 - **Depois:** re-medição mensal em andamento (janela de indexação de 2–6 semanas a partir de 2026-07-10).
 
 *Docs do cliente-zero copiados do repo privado do programa em 2026-07-10.*
