@@ -2,20 +2,20 @@
 
 ## O que estive fazendo e qual o propósito
 
-Numa única sessão longa, avancei o programa AIV (AI Visibility do ARCKHÉ) por 3 fases inteiras do plano (`doc/plano-aiv.md`) e comecei a preparar a quarta:
+Numa única sessão longa, avancei o programa AIV (AI Visibility do ARCKHÉ AI) por 3 fases inteiras do plano (`doc/plano-aiv.md`) e comecei a preparar a quarta:
 
-- **F1 — Catálogo**: terminei de escrever as fichas de conhecimento do ARCKHÉ (institucional, cursos, projetos, FAQ, serviços, cases).
-- **F2 — Publicação**: transformei o catálogo em site público, indexável por IAs, servido em `ARCKHÉ AI/conhecimento/*`.
+- **F1 — Catálogo**: terminei de escrever as fichas de conhecimento do ARCKHÉ AI (institucional, cursos, projetos, FAQ, serviços, cases).
+- **F2 — Publicação**: transformei o catálogo em site público, indexável por IAs, servido em `https://linnoff88-dev.github.io/arckhe-aiv2026/conhecimento/*`.
 - **F3 — Agente**: construí o assistente de chat do site (guia + qualifica + captura lead).
 - **F4 — Medição (preparação)**: identifiquei e corrigi uma lacuna de rastreamento antes de começar a medir de verdade.
 
-**Propósito de fundo**: o programa existe porque o diagnóstico inicial (F0, sessão anterior) mostrou que o ARCKHÉ tem 0% de aparição em perguntas neutras de IA sobre o próprio nicho, e colisão de nome com um órgão ambiental. Tudo que fiz nesta sessão mira reverter isso — dar ao ARCKHÉ conteúdo estruturado que IAs conseguem citar, e depois um agente que converte quem chega.
+**Propósito de fundo**: o programa existe porque o diagnóstico inicial (F0, sessão anterior) mostrou que o ARCKHÉ AI tem 0% de aparição em perguntas neutras de IA sobre o próprio nicho, e colisão de nome com um órgão ambiental. Tudo que fiz nesta sessão mira reverter isso — dar ao ARCKHÉ AI conteúdo estruturado que IAs conseguem citar, e depois um agente que converte quem chega.
 
 ## Recursos que me foram informados e que usei
 
-- **Documentos do repo**: `doc/plano-aiv.md` (plano aprovado, com critérios de saída explícitos por fase), `doc/como_as_ias_publicas_conhecem_o_ARCKHÉ.md` (lista das 20 páginas estratégicas), `doc/catalogos_conhecimento_ARCKHÉ.md` (schema recomendado de fichas), `diagnostico/bateria-v1.md` (as 20 perguntas reais testadas na F0).
-- **Fontes de fato**: código-fonte do portal, sites ao vivo (`ARCKHÉ AI`, `ARCKHÉ AI`, `eventos.ARCKHÉ AI`, `pay.ARCKHÉ AI`) buscados ao vivo, GitHub oficial do ARCKHÉ.
-- **Decisões de negócio que o Nei me deu em conversa** (não estavam documentadas antes): o ARCKHÉ não implementa sob contrato, é curadoria + comunidade; a ARCKHÉê.VIP foi descontinuada; a arquitetura final é club → pro → Imersão → Singular; o cérebro do agente é OpenRouter (não API Anthropic direta); o backend do agente deve ser um Supabase **separado** do que o portal já usa.
+- **Documentos do repo**: `doc/plano-aiv.md` (plano aprovado, com critérios de saída explícitos por fase), `doc/como_as_ias_publicas_conhecem_o_inema.md` (lista das 20 páginas estratégicas), `doc/catalogos_conhecimento_inema.md` (schema recomendado de fichas), `diagnostico/bateria-v1.md` (as 20 perguntas reais testadas na F0).
+- **Fontes de fato**: código-fonte do portal, sites ao vivo (`https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026`, `https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026`, `eventos.https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026`, `pay.https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026`) buscados ao vivo, GitHub oficial do ARCKHÉ AI.
+- **Decisões de negócio que o Nei me deu em conversa** (não estavam documentadas antes): o ARCKHÉ AI não implementa sob contrato, é curadoria + comunidade; a marca ARCKHÉ AI.VIP foi descontinuada; a arquitetura final é club → pro → Imersão → Singular; o cérebro do agente é OpenRouter (não API Anthropic direta); o backend do agente deve ser um Supabase **separado** do que o portal já usa.
 - **Credenciais que o Nei forneceu no momento em que precisei**: escopo `workflow` do `gh` (F2), login do `supabase` CLI (F3), chave da OpenRouter (F3).
 - **Ferramentas**: fetch de páginas ao vivo pra pesquisa (nunca inventar dado), `agent-browser` pra testar o widget de verdade num navegador, Bash pra builds/testes/deploys, Supabase CLI, GitHub CLI.
 
@@ -24,18 +24,18 @@ Numa única sessão longa, avancei o programa AIV (AI Visibility do ARCKHÉ) por
 - **54 fichas** de catálogo em `catalogo/{institucional,cursos,projetos,faq,servicos,cases}/` (repo do programa).
 - **Gerador de site** `scripts/gerar-site.mjs` — parser de front matter e conversor markdown→HTML sem dependências externas, JSON-LD por tipo, sitemap, `robots.txt`, `api/*.json`.
 - **Site publicado**: repo público dedicado, GitHub Pages via Actions, 54 páginas no ar.
-- **Proxy no portal**: `src/proxy.ts` + `trailingSlash: true` + `src/app/robots.ts`, servindo `ARCKHÉ AI/conhecimento/*` de forma transparente.
-- **Agente de chat**: Supabase dedicado `ARCKHÉ-agente`, schema Postgres (`conversations`/`messages`/`leads`/`catalogo_fichas`/`injection_flags`), Edge Function `chat` (OpenRouter/Claude Haiku, tools `navigate_to`/`capture_lead`, rate limit, heurística de suspeita de injection), widget vanilla TS em shadow DOM.
+- **Proxy no portal**: `src/proxy.ts` + `trailingSlash: true` + `src/app/robots.ts`, servindo `https://linnoff88-dev.github.io/arckhe-aiv2026/conhecimento/*` de forma transparente.
+- **Agente de chat**: Supabase dedicado `arckhe-agente`, schema Postgres (`conversations`/`messages`/`leads`/`catalogo_fichas`/`injection_flags`), Edge Function `chat` (OpenRouter/Claude Haiku, tools `navigate_to`/`capture_lead`, rate limit, heurística de suspeita de injection), widget vanilla TS em shadow DOM.
 - **Suíte de teste adversarial**: `scripts/suite-adversarial.mjs`, 22 ataques rodados contra a função real.
-- **Rastreamento de visita** adicionado em 3 frentes que estavam sem nenhum dado: `/conhecimento/*`, `eventos.ARCKHÉ AI`, `pay.ARCKHÉ AI` (mesmo padrão `counterapi.dev` que `ARCKHÉ AI` já usava).
+- **Rastreamento de visita** adicionado em 3 frentes que estavam sem nenhum dado: `/conhecimento/*`, `eventos.https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026`, `pay.https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026` (mesmo padrão `counterapi.dev` que `https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026` já usava).
 - Fix de um bug real no portal (cards de curso/projeto redirecionando pro lugar errado).
 
 ## Como cheguei a esse resultado
 
-1. **Pesquisa de fonte real antes de escrever qualquer coisa.** Toda ficha, todo preço, toda URL veio de código-fonte lido, site ao vivo buscado, ou conversa direta com o Nei — nunca de suposição. Quando a fonte não confirmava algo, marquei `PENDENTE` em vez de inventar (ex.: preço do ARCKHÉ Singular, tagline final).
+1. **Pesquisa de fonte real antes de escrever qualquer coisa.** Toda ficha, todo preço, toda URL veio de código-fonte lido, site ao vivo buscado, ou conversa direta com o Nei — nunca de suposição. Quando a fonte não confirmava algo, marquei `PENDENTE` em vez de inventar (ex.: preço do ARCKHÉ AI Singular, tagline final).
 2. **Construir em camadas, testando cada uma antes de empilhar a próxima.** Escrevi o gerador → testei localmente (links quebrados, JSON-LD válido) → só então publiquei. Escrevi o proxy → testei com `next build && next start` local → só então publiquei. Escrevi a Edge Function → testei contra a API real → só então considerei pronta.
 3. **Parar e perguntar quando faltou credencial ou informação, em vez de simular.** Aconteceu 3 vezes (escopo do `gh`, acesso ao Supabase certo, chave da OpenRouter) — em nenhuma inventei um resultado ou contornei com gambiarra.
-4. **Reagir a correções de negócio em tempo real.** Quando o Nei trouxe informação nova (ex.: "o ARCKHÉ não implementa pra cliente", depois "a marca VIP vai virar Imersão + Singular"), voltei e corrigi tudo que já tinha escrito baseado na suposição antiga, em vez de deixar inconsistente.
+4. **Reagir a correções de negócio em tempo real.** Quando o Nei trouxe informação nova (ex.: "o ARCKHÉ AI não implementa pra cliente", depois "a marca VIP vai virar Imersão + Singular"), voltei e corrigi tudo que já tinha escrito baseado na suposição antiga, em vez de deixar inconsistente.
 
 ## Quais decisões tomei
 
@@ -66,7 +66,7 @@ Numa única sessão longa, avancei o programa AIV (AI Visibility do ARCKHÉ) por
 ## Quais riscos considerei
 
 - **Vazamento de segredo**: uma chave Supabase foi parcialmente exposta na minha própria saída de terminal por falha de redação. Reconheci o erro, avaliei o risco como baixo (não foi commitada nem publicada, projeto sem tráfego), e ofereci rotação manual como opção.
-- **Vazamento do domínio real do backend**: o bug do proxy fazia o navegador ver o domínio da hospedagem (`*.github.io`) num redirect em vez de ficar transparente em `ARCKHÉ AI` — corrigido antes de publicar.
+- **Vazamento do domínio real do backend**: o bug do proxy fazia o navegador ver o domínio da hospedagem (`*.github.io`) num redirect em vez de ficar transparente em `https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026` — corrigido antes de publicar.
 - **Prompt injection / jailbreak do agente**: testado com 22 ataques reais antes de considerar a F3 pronta, não assumido como "resolvido só porque o system prompt pede".
 - **Alucinação de preço/oferta/URL pelo agente**: mitigado com tools de schema fechado (enum de rotas reais) + regra explícita de "só o catálogo" no prompt — testado, não só declarado.
 - **Rate limit / abuso de custo**: implementado e testado com flood real, não só código escrito.
@@ -96,5 +96,5 @@ Não declarei nenhum critério de saída como cumprido sem rodar um comando real
 
 - **Disciplina de não inventar dado de negócio.** Toda vez que uma informação não estava confirmada (preço do Singular, nome final da oferta, se APIs-para-iniciantes existe como curso), registrei como `PENDENTE` em vez de preencher com algo plausível.
 - **Reagir a correções em vez de deixar inconsistência acumular.** Quando o modelo de negócio mudou 3 vezes ao longo da sessão (curadoria-não-implementação → transição do VIP → arquitetura final de 4 níveis), voltei e corrigi tudo que já existia baseado na versão anterior, em vez de deixar fichas contraditórias entre si.
-- **Identificar lacunas que ninguém pediu explicitamente.** A ausência total de rastreamento em `/conhecimento/`, `eventos.ARCKHÉ AI` e `pay.ARCKHÉ AI` não foi apontada pelo Nei — eu percebi ao verificar como o Plausible do portal funciona (não executa em páginas via proxy estático) e corrigi antes que isso virasse um período inteiro de dados perdidos.
+- **Identificar lacunas que ninguém pediu explicitamente.** A ausência total de rastreamento em `/conhecimento/`, `eventos.https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026` e `pay.https://linnoff88-dev.github.io/arckhe-aiv2026/arckhe-aiv2026` não foi apontada pelo Nei — eu percebi ao verificar como o Plausible do portal funciona (não executa em páginas via proxy estático) e corrigi antes que isso virasse um período inteiro de dados perdidos.
 - **Transparência sobre um erro real** (a chave exposta) em vez de omitir.
