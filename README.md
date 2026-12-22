@@ -189,3 +189,11 @@ No cliente-zero isso é `scripts/trocar-modelo.mjs` (ver `case-arckhe/o-que-foi-
 - **Depois:** re-medição mensal em andamento (janela de indexação de 2–6 semanas a partir de 2026-07-10).
 
 *Docs do cliente-zero copiados do repo privado do programa em 2026-07-10.*
+
+## Na mesma família (N8)
+
+Outros projetos do núcleo **N8** — ARCKHÉ SEO / AEO/GEO (visibilidade nas IAs públicas):
+
+- [formacao-seo](https://linnoff88-dev.github.io/arckhe-formacao-seo/guia/)
+- [formacao-seo-agentes-v72](https://linnoff88-dev.github.io/arckhe-formacao-seo-agentes-v72/guia/)
+- [formacao-seo-conteudo-v72](https://linnoff88-dev.github.io/arckhe-formacao-seo-conteudo-v72/guia/)
